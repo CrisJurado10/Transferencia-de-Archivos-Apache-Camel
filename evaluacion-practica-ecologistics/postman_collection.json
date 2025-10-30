@@ -1,0 +1,210 @@
+{
+  "info": {
+    "_postman_id": "ecologistics-collection-001",
+    "name": "EcoLogistics Integration API",
+    "description": "Colección de pruebas para API REST de EcoLogistics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/envios/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obtener todos los envíos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/envios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obtener envío ID 001",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/envios/001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios", "001"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obtener envío ID 002",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/envios/002",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios", "002"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obtener envío ID 003",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/envios/003",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios", "003"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Envío inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/envios/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Crear nuevo envío",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"004\",\n  \"cliente\": \"Carlos López\",\n  \"direccion\": \"Calle Principal 100\",\n  \"estado\": \"Registrado\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/envios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Crear envío con ID autogenerado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": \"Ana Martínez\",\n  \"direccion\": \"Carrera 5 #88\",\n  \"estado\": \"Pendiente\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/envios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["envios"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "OpenAPI Documentation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/v3/api-docs",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["v3", "api-docs"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Swagger UI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/swagger-ui.html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["swagger-ui.html"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

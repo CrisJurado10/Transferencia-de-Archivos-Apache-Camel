@@ -1,0 +1,163 @@
+openapi: 3.0.1
+info:
+  title: EcoLogistics Integration API
+  description: |
+    API REST de integración para EcoLogistics S.A.
+    Proporciona servicios de consulta y registro de envíos.
+
+    **Patrón de Integración**: File Transfer + Transform + API REST
+
+    **Stack Técnico**:
+    - Java 17
+    - Apache Camel 4.0
+    - Spring Boot 3.1.5
+  version: 1.0.0
+  contact:
+    name: EcoLogistics Development Team
+    email: dev@ecologistics.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8081
+    description: Development Server
+
+tags:
+  - name: Envíos
+    description: Operaciones relacionadas con envíos
+  - name: Health
+    description: Verificación de estado de la API
+
+paths:
+  /envios:
+    get:
+      tags:
+        - Envíos
+      summary: Obtener todos los envíos
+      description: |
+        Retorna una lista completa de todos los envíos registrados en el sistema.
+        Los datos se cargan inicialmente desde el archivo CSV y se pueden
+        complementar con envíos creados vía POST.
+      operationId: obtenerTodos
+      responses:
+        '200':
+          description: Lista de envíos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Envio'
+              example:
+                - id: '001'
+                  cliente: Juan Pérez
+                  direccion: Calle 12 #45
+                  estado: Entregado
+                - id: '002'
+                  cliente: María Gómez
+                  direccion: Avenida 10 #33
+                  estado: En tránsito
+                - id: '003'
+                  cliente: Luis Mora
+                  direccion: Carrera 8 #22
+                  estado: Pendiente
+
+    post:
+      tags:
+        - Envíos
+      summary: Crear nuevo envío
+      description: |
+        Registra un nuevo envío en el sistema.
+        Si no se proporciona ID, se genera automáticamente.
+      operationId: crear
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Envio'
+            example:
+              id: '004'
+              cliente: Carlos López
+              direccion: Calle Principal 100
+              estado: Registrado
+      responses:
+        '201':
+          description: Envío creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+        '400':
+          description: Datos inválidos en la solicitud
+
+  /envios/{id}:
+    get:
+      tags:
+        - Envíos
+      summary: Obtener envío por ID
+      description: |
+        Retorna los detalles de un envío específico.
+        Utiliza el ID del envío como parámetro.
+      operationId: obtenerPorId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: '001'
+          description: ID único del envío
+      responses:
+        '200':
+          description: Envío encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+        '404':
+          description: Envío no encontrado
+
+components:
+  schemas:
+    Envio:
+      type: object
+      description: Modelo de Envío
+      required:
+        - id
+        - cliente
+        - direccion
+        - estado
+      properties:
+        id:
+          type: string
+          description: ID único del envío
+          example: '001'
+        cliente:
+          type: string
+          description: Nombre del cliente
+          example: Juan Pérez
+        direccion:
+          type: string
+          description: Dirección de entrega
+          example: Calle 12 #45
+        estado:
+          type: string
+          description: Estado actual del envío
+          example: Entregado
+          enum:
+            - Entregado
+            - En tránsito
+            - Pendiente
+            - Registrado
+
+x-integration-patterns:
+  - pattern: File Transfer
+    description: Lee datos de archivo CSV local (envios.csv)
+    route: file-transfer-route + carga-inicial-route
+  - pattern: Transform
+    description: Convierte CSV a JSON/POJO mediante Apache Camel
+    route: transform-route
+  - pattern: API Integration
+    description: Expone endpoints REST para consulta y registro
+    controller: EnvioController
